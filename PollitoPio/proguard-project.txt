@@ -1,20 +1,20 @@
-# To enable ProGuard in your project, edit project.properties
-# to define the proguard.config property as described in that file.
-#
-# Add project specific ProGuard rules here.
-# By default, the flags in this file are appended to flags specified
-# in ${sdk.dir}/tools/proguard/proguard-android.txt
-# You can edit the include path and order by changing the ProGuard
-# include property in project.properties.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Reglas de R8 propias de Pollito Pio Offline.
+# Las librerías (AdMob, UMP, Media3, AndroidX) ya traen sus propias reglas;
+# aquí solo va lo que esas reglas no cubren.
 
-# Add any project specific keep options here:
+# --- WorkManager / Room (AdMob usa WorkManager por dentro) ---
+# Room crea WorkDatabase_Impl y sus DAO por reflexión. La regla de Room solo
+# conserva el nombre de la clase, no su constructor, y R8 lo elimina:
+# la app cerraría al arrancar con "Failed to create an instance of
+# androidx.work.impl.WorkDatabase". Mismo fallo que tuvo KindiWise.
+-keep class androidx.work.impl.WorkDatabase { *; }
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
+-keep class androidx.work.impl.model.** { *; }
+-keep class androidx.work.impl.utils.** { *; }
+-keep class * extends androidx.room.RoomDatabase { *; }
+-keep class **_Impl { *; }
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Mantiene números de línea en los informes de errores (Play los desofusca
+# con el mapping que va dentro del AAB)
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

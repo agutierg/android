@@ -8,3 +8,4 @@ gen/
 release/
 *.aab
 *.apk
+.DS_Store

@@ -10,28 +10,38 @@
     <Button
         android:id="@+id/btnPlay"
         style="@style/BotonPrincipal"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="10dp"
         android:drawableRight="@android:drawable/ic_media_play"
         android:text="@string/play" />
 
     <Button
+        android:id="@+id/btnBotonera"
+        style="@style/BotonPrincipal"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/btn_destacado"
+        android:drawableRight="@drawable/ic_nota"
+        android:drawableTint="@color/rojo_pio_oscuro"
+        android:textColor="@color/rojo_pio_oscuro"
+        android:text="@string/botonera" />
+
+    <Button
         android:id="@+id/btnShare"
         style="@style/BotonPrincipal"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="10dp"
         android:drawableRight="@android:drawable/ic_menu_share"
         android:text="@string/share" />
 
     <Button
         android:id="@+id/btnWallpaper"
         style="@style/BotonPrincipal"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="10dp"
         android:drawableRight="@android:drawable/ic_menu_set_as"
         android:text="@string/wall" />
 
     <Button
         android:id="@+id/btnTono"
         style="@style/BotonPrincipal"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="10dp"
         android:drawableRight="@android:drawable/ic_lock_silent_mode_off"
         android:text="@string/ringtone" />
 

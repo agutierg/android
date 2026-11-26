@@ -1,27 +1,52 @@
 ========================================
-DESCRIPCIÓN BREVE (máx. 80 caracteres — esta tiene 78)
+TÍTULO (máx. 30 caracteres — este tiene 19)
 ========================================
-El vídeo del Pollito Pío sin conexión: míralo, ponlo de tono o de wallpaper.
+Pollito Pio Offline
 
 ========================================
-DESCRIPCIÓN COMPLETA (máx. 4000 caracteres)
+DESCRIPCIÓN BREVE (máx. 80 caracteres — este tiene 74)
 ========================================
-¿Te acuerdas del pollito más famoso de internet? Vuelve, y esta vez sin necesidad de conexión.
+¡El Pollito Pío sin internet! Ponlo de tono, alarma o fondo con un toque 🐥
 
-Pollito Pio Offline te trae el mítico vídeo de la canción viral para que lo disfrutes donde quieras: en el metro, en el coche o en mitad del campo. El vídeo está incluido en la app, así que se reproduce al instante y sin gastar datos.
+========================================
+DESCRIPCIÓN COMPLETA (máx. 4000 caracteres — este tiene 1874)
+========================================
+¿Te acuerdas del pollito más famoso de internet? Vuelve, y esta vez sin necesidad de conexión. Pío, pío, pío… 🐥
 
-QUÉ PUEDES HACER
+Pollito Pio Offline te trae el vídeo de la canción viral para que lo disfrutes donde quieras: en el metro, en el coche o en mitad del campo. El vídeo va dentro de la app, así que se reproduce al instante y sin gastar ni un mega de datos.
 
-• Ver el vídeo completo sin internet, con reproducción en bucle automática
-• Poner la canción como tono de llamada con un solo toque
-• Establecer el wallpaper del pollito en tu pantalla
-• Compartir la canción con quien tú quieras
+🎬 EL VÍDEO COMPLETO, SIN INTERNET
+• Se reproduce al momento y en bucle automático
+• Con todos los animales: el pollito, la gallina, el gallo, el pavo, el gato, el perro, la vaca, el toro… ¡y hasta el tractor!
+• Barra de progreso para saltar a tu parte favorita
+• Se pausa sola si te llaman
 
-SIN COMPLICACIONES
+🐮 BOTONERA DE ANIMALES
+• 13 sonidos de la canción: pío pío, cocorocó, glú glú, miao, guau guau, muu… ¡y el brum del tractor!
+• Toca y suena al instante
+• Pon cualquiera de tono, notificación o alarma, o compártelo con tus amigos
+• Desbloquea los sonidos extra viendo un vídeo corto
 
+📱 EL WIDGET DEL POLLITO
+• Ponlo en tu pantalla de inicio y tócalo: ¡pío pío!
+
+🔔 PONLO DE TONO EN UN TOQUE
+• Elige dónde quieres que suene: tono de llamada, sonido de notificación o alarma
+• Si hace falta dar permiso, lo das una vez y el tono se pone solo al volver
+• Despiértate con el pío pío… si te atreves
+
+🖼 EL FONDO DE PANTALLA MÁS PÍO
+• Pon el pollito en la pantalla de inicio, en la de bloqueo o en las dos
+• Se aplica en un segundo, sin salir de la app
+
+📤 COMPÁRTELO CON TUS AMIGOS
+• Manda la app al grupo con un solo toque y que empiece el pío pío
+
+✅ SIN COMPLICACIONES
 • Ligera y rápida: la abres y suena
 • Funciona sin conexión
-• Sin registros ni permisos raros
+• Sin registros ni cuentas
+• En castellano y en inglés
 
 Un clásico de 2013 renovado por dentro y por fuera para los móviles de hoy. Si te suena el "pío, pío, pío"… ya sabes lo que hay dentro.
 
@@ -29,13 +54,28 @@ Un clásico de 2013 renovado por dentro y por fuera para los móviles de hoy. Si
 Aplicación no oficial de carácter recreativo. El contenido audiovisual pertenece a sus respectivos propietarios.
 
 ========================================
+NOVEDADES DE LA VERSIÓN 2.4 (máx. 500 caracteres — este tiene 391)
+========================================
+Novedades 2.4:
+• NUEVA botonera con 13 animales: tócalos, ponlos de tono o compártelos
+• NUEVO widget: el pollito hace pío en tu pantalla de inicio
+• Tono de llamada, notificación (pío corto) o alarma
+• Fondo en inicio, bloqueo o en los dos
+• Reproductor renovado con barra de progreso
+• Comparte la app con tus amigos
+• Accesos directos al mantener pulsado el icono
+• En castellano e inglés
+
+========================================
 NOTAS PARA EL RESTO DE CAMPOS
 ========================================
 - Icono: usar ficha_play/icono_512.png (ya cumple 512x512 PNG)
 - Banner (gráfico de funciones): ficha_play/banner_1024x500.png
-- Capturas: mínimo 2, sácalas del emulador (pantalla principal y la del vídeo).
-  En el emulador: botón de cámara del panel lateral. Resolución mínima 320px,
-  máxima 3840px, proporción máx. 2:1.
+  (el antiguo queda en banner_1024x500_antiguo.png; plantilla en capturas/generador/banner.html)
+- Capturas: ficha_play/capturas/es (01..06, 1080x1920). Versión inglesa en capturas/en.
+  Para regenerarlas: python3 capturas/generador/gen.py capturas  (usa Chrome headless)
+  Orden recomendado: 01 portada, 04 tono, 02 vídeo, 05 fondo, 03 animales, 06 compartir
+  (las dos primeras son las que más se ven en los resultados de búsqueda)
 - Categoría sugerida: Entretenimiento (o Música y audio)
 - Etiquetas: evita términos tipo "niños" / "kids" (coherente con el público 13+)
 - Correo de contacto: el que uses en Play Console

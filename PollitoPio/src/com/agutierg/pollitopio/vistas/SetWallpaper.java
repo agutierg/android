@@ -3,34 +3,21 @@ package com.agutierg.pollitopio.vistas;
 import java.io.IOException;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.WallpaperManager;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-
-import com.agutierg.pollitopio.BuildConfig;
 import com.agutierg.pollitopio.R;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdSize;
+import com.agutierg.pollitopio.ads.Banner;
+import com.agutierg.pollitopio.ads.Intersticial;
 import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.LoadAdError;
-import com.google.android.gms.ads.interstitial.InterstitialAd;
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 
 public class SetWallpaper extends Activity {
-
-	// En debug se usan anuncios de prueba; en release, el bloque real "Pollito pio"
-	// (bloque antiguo de tipo dual: sirve banner e intersticial)
-	private static final String BANNER_AD_UNIT_ID = BuildConfig.DEBUG
-			? "ca-app-pub-3940256099942544/6300978111"
-			: "ca-app-pub-3391184176179743/1249072833";
-	private static final String INTERSTITIAL_AD_UNIT_ID = BuildConfig.DEBUG
-			? "ca-app-pub-3940256099942544/1033173712"
-			: "ca-app-pub-3391184176179743/3153181446";
 
 	private LinearLayout llWallpaper;
 	private AdView adView;
@@ -42,12 +29,7 @@ public class SetWallpaper extends Activity {
 
 		llWallpaper = (LinearLayout) findViewById(R.id.llWallpaper);
 
-		// Banner con el SDK moderno
-		adView = new AdView(this);
-		adView.setAdSize(AdSize.BANNER);
-		adView.setAdUnitId(BANNER_AD_UNIT_ID);
-		llWallpaper.addView(adView);
-		adView.loadAd(new AdRequest.Builder().build());
+		adView = Banner.cargar(this, llWallpaper);
 
 		Button buttonSetWallpaper = (Button) findViewById(R.id.btnWall);
 		ImageView imagePreview = (ImageView) findViewById(R.id.ivWall);
@@ -56,31 +38,42 @@ public class SetWallpaper extends Activity {
 		buttonSetWallpaper.setOnClickListener(new Button.OnClickListener() {
 			@Override
 			public void onClick(View arg0) {
-				WallpaperManager myWallpaperManager = WallpaperManager
-						.getInstance(getApplicationContext());
-				try {
-					myWallpaperManager.setResource(R.drawable.wall);
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
-
-				// Intersticial con el SDK moderno: se carga y se muestra al estar listo
-				InterstitialAd.load(SetWallpaper.this, INTERSTITIAL_AD_UNIT_ID,
-						new AdRequest.Builder().build(),
-						new InterstitialAdLoadCallback() {
-							@Override
-							public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
-								interstitialAd.show(SetWallpaper.this);
-								finish();
-							}
-
-							@Override
-							public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-								finish();
-							}
-						});
+				elegirPantalla();
 			}
 		});
+	}
+
+	/** Pregunta si el fondo va en la pantalla de inicio, en la de bloqueo o en ambas. */
+	private void elegirPantalla() {
+		final int[] destinos = { WallpaperManager.FLAG_SYSTEM, WallpaperManager.FLAG_LOCK,
+				WallpaperManager.FLAG_SYSTEM | WallpaperManager.FLAG_LOCK };
+		new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+				.setTitle(R.string.wall_donde)
+				.setItems(new CharSequence[] { getString(R.string.wall_inicio),
+						getString(R.string.wall_bloqueo), getString(R.string.wall_ambas) },
+						(dialog, which) -> aplicarFondo(destinos[which]))
+				.show();
+	}
+
+	/** Decodificar y aplicar la imagen tarda: se hace fuera del hilo principal. */
+	private void aplicarFondo(final int destino) {
+		new Thread(() -> {
+			boolean ok;
+			try {
+				WallpaperManager.getInstance(getApplicationContext())
+						.setResource(R.drawable.wall, destino);
+				ok = true;
+			} catch (IOException e) {
+				ok = false;
+			}
+			final boolean aplicado = ok;
+			runOnUiThread(() -> {
+				Toast.makeText(SetWallpaper.this,
+						aplicado ? R.string.wall_ok : R.string.wall_error,
+						Toast.LENGTH_LONG).show();
+				Intersticial.mostrar(SetWallpaper.this, SetWallpaper.this::finish);
+			});
+		}).start();
 	}
 
 	@Override

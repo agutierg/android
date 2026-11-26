@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="play">VER VÍDEO</string>
+    <string name="share">COMPARTIR</string>
+
+    <string name="wallpaper">PONER DE FONDO</string>
+    <string name="wall">FONDO DE PANTALLA</string>
+    <string name="wall_donde">¿Dónde quieres el pollito?</string>
+    <string name="wall_inicio">Pantalla de inicio</string>
+    <string name="wall_bloqueo">Pantalla de bloqueo</string>
+    <string name="wall_ambas">Las dos</string>
+    <string name="wall_ok">¡Fondo de pantalla aplicado!</string>
+    <string name="wall_error">No se pudo poner el fondo</string>
+
+    <string name="ringtone">PONER DE TONO</string>
+    <string name="tono_donde">Usar la canción como…</string>
+    <string name="tono_llamada">Tono de llamada</string>
+    <string name="tono_notificacion">Sonido de notificación</string>
+    <string name="tono_alarma">Alarma</string>
+    <string name="tono_ok">¡Hecho! Pollito Pío ya es tu tono</string>
+    <string name="tono_error">No se pudo establecer el tono</string>
+    <string name="tono_permiso">Activa \"Modificar ajustes del sistema\" y vuelve: lo ponemos automáticamente</string>
+    <string name="tono_no_disponible">Necesita Android 10 o superior</string>
+
+    <string name="compartir_con">Compartir con</string>
+    <string name="compartir_texto">Pío, pío, pío… 🐥 Mira el Pollito Pío sin internet y ponlo de tono y de fondo:</string>
+
+    <string name="pequeletras">PRUEBA PEQUELETRAS</string>
+    <string name="kindiwise">PRUEBA KINDIWISE</string>
+
+    <string name="pause">PAUSA</string>
+    <string name="reset">REINICIAR</string>
+    <string name="stop">CERRAR</string>
+
+    <string name="atajo_video">Ver vídeo</string>
+    <string name="atajo_video_largo">Ver el vídeo del Pollito Pío</string>
+    <string name="atajo_tono">Poner de tono</string>
+    <string name="atajo_tono_largo">Poner el Pollito Pío de tono</string>
+
+    <string name="botonera">BOTONERA</string>
+    <string name="botonera_titulo">Botonera de animales</string>
+    <string name="botonera_ayuda">Toca para escuchar · Mantén pulsado para ponerlo de tono o compartirlo</string>
+    <string name="opciones">Opciones</string>
+    <string name="compartir_sonido">Compartir sonido</string>
+    <string name="compartir_error">No se pudo compartir el sonido</string>
+    <string name="animal_pollito">Pollito</string>
+    <string name="animal_gallina">Gallina</string>
+    <string name="animal_gallo">Gallo</string>
+    <string name="animal_pavo">Pavo</string>
+    <string name="animal_paloma">Paloma</string>
+    <string name="animal_gato">Gato</string>
+    <string name="animal_perro">Perro</string>
+    <string name="animal_cabra">Cabra</string>
+    <string name="animal_oveja">Oveja</string>
+    <string name="animal_vaca">Vaca</string>
+    <string name="animal_toro">Toro</string>
+    <string name="animal_tractor">Tractor</string>
+    <string name="animal_ohoh">Pollito aplastado</string>
+    <string name="atajo_botonera">Botonera</string>
+    <string name="atajo_botonera_largo">Botonera de animales</string>
+
+    <string name="desbloquear_titulo">¿Desbloquear %1$s?</string>
+    <string name="desbloquear_mensaje">Mira un vídeo corto y este sonido será tuyo para siempre.</string>
+    <string name="desbloquear_ver">VER VÍDEO</string>
+    <string name="desbloquear_no">Ahora no</string>
+    <string name="desbloqueado">¡Desbloqueado! 🎉</string>
+    <string name="sin_anuncios_titulo">¿1 hora sin anuncios?</string>
+    <string name="sin_anuncios_mensaje">Mira un vídeo corto y disfruta de la app sin anuncios durante la próxima hora.</string>
+    <string name="sin_anuncios_no">No, gracias</string>
+    <string name="sin_anuncios_ok">¡Listo! 1 hora sin anuncios 🐥</string>
+    <string name="desbloqueado_regalo">Ahora no hay vídeo disponible… ¡te lo regalamos! 🎁</string>
+
+    <string name="widget_nombre">Pollito Pío</string>
+    <string name="widget_descripcion">Toca el pollito y hará pío pío</string>
+    <string name="widget_pio">¡Pío!</string>
+    <string name="widget_toca">Toca para oír pío pío</string>
+
+    <string name="atras">Volver</string>
+
+    <string name="atajo_widget">Añadir widget</string>
+    <string name="atajo_widget_largo">Pon el pollito en tu pantalla de inicio</string>
+    <string name="widget_a_mano">Mantén pulsada la pantalla de inicio → Widgets → Pollito Pio Offline</string>
+
+</resources>

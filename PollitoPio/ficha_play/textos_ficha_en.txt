@@ -1,29 +1,67 @@
 ========================================
-SHORT DESCRIPTION (max. 80 characters — this one is 74)
+TITLE (max. 30 characters — this one is 19)
 ========================================
-The Pollito Pio video, fully offline: watch it, set it as ringtone or wall.
+Pollito Pio Offline
 
 ========================================
-FULL DESCRIPTION (max. 4000 characters)
+SHORT DESCRIPTION (max. 80 characters — this one is 70)
 ========================================
-Remember the most famous little chick on the internet? It's back — and this time it works without a connection.
+Pollito Pío with no internet! Set it as ringtone, alarm or wallpaper 🐥
 
-Pollito Pio Offline brings you the legendary viral song video so you can enjoy it anywhere: on the subway, in the car or in the middle of nowhere. The video is built into the app, so it plays instantly and uses no data.
+========================================
+FULL DESCRIPTION (max. 4000 characters — this one is 1781)
+========================================
+Remember the most famous little chick on the internet? It's back — and this time it works without a connection. Pío, pío, pío… 🐥
 
-WHAT YOU CAN DO
+Pollito Pio Offline brings you the viral song video so you can enjoy it anywhere: on the subway, in the car or in the middle of nowhere. The video is built into the app, so it plays instantly and uses zero data.
 
-• Watch the full video offline, with automatic loop playback
-• Set the song as your ringtone with a single tap
-• Set the chick wallpaper on your screen
-• Share the song with anyone you like
+🎬 THE FULL VIDEO, OFFLINE
+• Plays instantly with automatic loop
+• Every animal is there: the chick, the hen, the rooster, the turkey, the cat, the dog, the cow, the bull… and even the tractor!
+• Progress bar to jump to your favourite part
+• Pauses automatically when you get a call
 
-NO HASSLE
+🐮 ANIMAL SOUNDBOARD
+• 13 sounds from the song: pío pío, cocorocó, glú glú, miao, guau guau, muu… and the tractor's brum!
+• Tap and it plays instantly
+• Set any of them as ringtone, notification or alarm, or share it with friends
+• Unlock the extra sounds by watching a short video
 
+📱 THE CHICK WIDGET
+• Put it on your home screen and tap it: pío pío!
+
+🔔 MAKE IT YOUR TONE IN ONE TAP
+• Choose where it plays: ringtone, notification sound or alarm
+• If a permission is needed, grant it once and the tone is set automatically when you come back
+• Wake up to pío pío… if you dare
+
+🖼 THE CUTEST WALLPAPER
+• Put the chick on your home screen, lock screen or both
+• Applied in a second, without leaving the app
+
+📤 SHARE IT WITH YOUR FRIENDS
+• Send the app to your group chat in one tap and let the pío pío begin
+
+✅ NO HASSLE
 • Light and fast: open it and it plays
 • Works offline
-• No sign-ups, no weird permissions
+• No sign-ups, no accounts
+• In English and Spanish
 
-A 2013 classic, rebuilt inside and out for today's phones. If "pio, pio, pio" rings a bell… you already know what's inside.
+A 2013 classic, rebuilt inside and out for today's phones. If "pío, pío, pío" rings a bell… you already know what's inside.
 
 ---
 Unofficial app for entertainment purposes. All audiovisual content belongs to its respective owners.
+
+========================================
+WHAT'S NEW IN 2.4 (max. 500 characters — this one is 372)
+========================================
+What's new in 2.4:
+• NEW soundboard with 13 animals: tap them, set them as tones or share them
+• NEW widget: the chick goes pío on your home screen
+• Ringtone, notification (short pío) or alarm
+• Wallpaper on home, lock screen or both
+• Revamped player with a progress bar
+• Share the app with your friends
+• Shortcuts when you long-press the icon
+• In English and Spanish

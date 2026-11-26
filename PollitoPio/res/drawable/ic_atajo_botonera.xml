@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono del acceso directo "Botonera": círculo rojo oscuro con nota musical -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/rojo_pio_oscuro"
+        android:pathData="M24,24m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0" />
+    <path
+        android:fillColor="@color/amarillo_pio"
+        android:pathData="M24,12v13.2c-0.74,-0.43 -1.59,-0.7 -2.5,-0.7 -2.76,0 -5,2.24 -5,5s2.24,5 5,5 5,-2.24 5,-5V17h5v-5h-7.5z" />
+</vector>

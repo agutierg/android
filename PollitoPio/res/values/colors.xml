@@ -19,4 +19,7 @@
     <color name="fondo_oscuro">#121212</color>
     <color name="control_bg">#33FFFFFF</color>
 
+    <!-- Fondo del icono adaptativo (bajo la capa frontal) -->
+    <color name="ic_launcher_fondo">#800C0C</color>
+
 </resources>

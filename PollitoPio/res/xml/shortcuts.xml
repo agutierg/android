@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accesos directos al mantener pulsado el icono de la app -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:shortcutId="ver_video"
+        android:enabled="true"
+        android:icon="@drawable/ic_atajo_video"
+        android:shortcutShortLabel="@string/atajo_video"
+        android:shortcutLongLabel="@string/atajo_video_largo">
+        <intent
+            android:action="com.agutierg.pollitopio.VER_VIDEO"
+            android:targetPackage="com.agutierg.pollitopiooffline"
+            android:targetClass="com.agutierg.pollitopio.vistas.Main" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="poner_tono"
+        android:enabled="true"
+        android:icon="@drawable/ic_atajo_tono"
+        android:shortcutShortLabel="@string/atajo_tono"
+        android:shortcutLongLabel="@string/atajo_tono_largo">
+        <intent
+            android:action="com.agutierg.pollitopio.PONER_TONO"
+            android:targetPackage="com.agutierg.pollitopiooffline"
+            android:targetClass="com.agutierg.pollitopio.vistas.Main" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="botonera"
+        android:enabled="true"
+        android:icon="@drawable/ic_atajo_botonera"
+        android:shortcutShortLabel="@string/atajo_botonera"
+        android:shortcutLongLabel="@string/atajo_botonera_largo">
+        <intent
+            android:action="com.agutierg.pollitopio.BOTONERA"
+            android:targetPackage="com.agutierg.pollitopiooffline"
+            android:targetClass="com.agutierg.pollitopio.vistas.Main" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="anadir_widget"
+        android:enabled="true"
+        android:icon="@drawable/ic_atajo_widget"
+        android:shortcutShortLabel="@string/atajo_widget"
+        android:shortcutLongLabel="@string/atajo_widget_largo">
+        <intent
+            android:action="com.agutierg.pollitopio.ANADIR_WIDGET"
+            android:targetPackage="com.agutierg.pollitopiooffline"
+            android:targetClass="com.agutierg.pollitopio.vistas.Main" />
+    </shortcut>
+
+</shortcuts>

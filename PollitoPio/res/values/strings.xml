@@ -1,23 +1,86 @@
 <resources>
 
     <string name="app_name">Pollito Pio Offline</string>
-    
-    <string name="play">PLAY</string>
+
+    <string name="play">PLAY VIDEO</string>
     <string name="share">SHARE</string>
-    
+
     <string name="wallpaper">SET WALLPAPER</string>
     <string name="wall">WALLPAPER</string>
+    <string name="wall_donde">Where do you want the chick?</string>
+    <string name="wall_inicio">Home screen</string>
+    <string name="wall_bloqueo">Lock screen</string>
+    <string name="wall_ambas">Both</string>
+    <string name="wall_ok">Wallpaper applied!</string>
+    <string name="wall_error">Couldn\'t set the wallpaper</string>
 
-    <string name="ringtone">TONO DE LLAMADA</string>
-    <string name="tono_ok">¡Pollito Pío es ahora tu tono de llamada!</string>
-    <string name="tono_error">No se pudo establecer el tono</string>
-    <string name="tono_permiso">Activa el permiso para modificar ajustes y vuelve a pulsar el botón</string>
-    <string name="tono_no_disponible">Necesita Android 10 o superior</string>
+    <string name="ringtone">SET AS TONE</string>
+    <string name="tono_donde">Use the song as…</string>
+    <string name="tono_llamada">Ringtone</string>
+    <string name="tono_notificacion">Notification sound</string>
+    <string name="tono_alarma">Alarm</string>
+    <string name="tono_ok">Done! Pollito Pío is now your tone</string>
+    <string name="tono_error">Couldn\'t set the tone</string>
+    <string name="tono_permiso">Allow \"Modify system settings\" and come back: we\'ll set it up automatically</string>
+    <string name="tono_no_disponible">Requires Android 10 or later</string>
 
-    <string name="pequeletras">PRUEBA PEQUELETRAS</string>
+    <string name="compartir_con">Share with</string>
+    <string name="compartir_texto">Pío, pío, pío… 🐥 Watch Pollito Pío offline, set it as your ringtone and wallpaper:</string>
+
+    <string name="pequeletras">TRY PEQUELETRAS</string>
+    <string name="kindiwise">TRY KINDIWISE</string>
 
     <string name="pause">PAUSE</string>
-    <string name="reset">RESET</string>
-    <string name="stop">STOP</string>
+    <string name="reset">RESTART</string>
+    <string name="stop">CLOSE</string>
+
+    <string name="atajo_video">Play video</string>
+    <string name="atajo_video_largo">Play the Pollito Pío video</string>
+    <string name="atajo_tono">Set as tone</string>
+    <string name="atajo_tono_largo">Set Pollito Pío as tone</string>
+
+    <string name="botonera">SOUNDBOARD</string>
+    <string name="botonera_titulo">Animal soundboard</string>
+    <string name="botonera_ayuda">Tap to play · Long-press to set it as tone or share it</string>
+    <string name="opciones">Options</string>
+    <string name="compartir_sonido">Share sound</string>
+    <string name="compartir_error">Couldn\'t share the sound</string>
+    <string name="animal_pollito">Chick</string>
+    <string name="animal_gallina">Hen</string>
+    <string name="animal_gallo">Rooster</string>
+    <string name="animal_pavo">Turkey</string>
+    <string name="animal_paloma">Dove</string>
+    <string name="animal_gato">Cat</string>
+    <string name="animal_perro">Dog</string>
+    <string name="animal_cabra">Goat</string>
+    <string name="animal_oveja">Sheep</string>
+    <string name="animal_vaca">Cow</string>
+    <string name="animal_toro">Bull</string>
+    <string name="animal_tractor">Tractor</string>
+    <string name="animal_ohoh">Squashed chick</string>
+    <string name="atajo_botonera">Soundboard</string>
+    <string name="atajo_botonera_largo">Animal soundboard</string>
+
+    <string name="desbloquear_titulo">Unlock %1$s?</string>
+    <string name="desbloquear_mensaje">Watch a short video and this sound is yours forever.</string>
+    <string name="desbloquear_ver">WATCH VIDEO</string>
+    <string name="desbloquear_no">Not now</string>
+    <string name="desbloqueado">Unlocked! 🎉</string>
+    <string name="sin_anuncios_titulo">1 hour without ads?</string>
+    <string name="sin_anuncios_mensaje">Watch a short video and enjoy the app ad-free for the next hour.</string>
+    <string name="sin_anuncios_no">No, thanks</string>
+    <string name="sin_anuncios_ok">Done! No ads for 1 hour 🐥</string>
+    <string name="desbloqueado_regalo">No video available right now… it\'s on us! 🎁</string>
+
+    <string name="widget_nombre">Pollito Pío</string>
+    <string name="widget_descripcion">Tap the chick and it goes pío pío</string>
+    <string name="widget_pio">Pío!</string>
+    <string name="widget_toca">Tap to hear pío pío</string>
+
+    <string name="atras">Back</string>
+
+    <string name="atajo_widget">Add widget</string>
+    <string name="atajo_widget_largo">Add the chick to your home screen</string>
+    <string name="widget_a_mano">Long-press your home screen → Widgets → Pollito Pio Offline</string>
 
 </resources>

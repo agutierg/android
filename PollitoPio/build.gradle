@@ -9,10 +9,12 @@ android {
     defaultConfig {
         // Paquete nuevo: se publica como app nueva (el keystore de la antigua se perdió)
         applicationId "com.agutierg.pollitopiooffline"
-        minSdk 23
+        minSdk 24
         targetSdk 36
-        versionCode 5
-        versionName "2.2"
+        versionCode 8
+        versionName "2.5"
+        // Anuncios de prueba de Google salvo en release (ver buildTypes)
+        buildConfigField 'boolean', 'ANUNCIOS_PRUEBA', 'true'
     }
 
     // Se mantiene la estructura de carpetas original del proyecto Eclipse
@@ -26,21 +28,38 @@ android {
 
     signingConfigs {
         release {
-            storeFile file('/keystore/gutsapps.jks')
-            keyAlias 'gutsapps'
+            storeFile file(System.getProperty('user.home') + '/Android/keystore/gutsapps.jks')
+            keyAlias 'key0'
             if (System.console() != null) {
                 storePassword = new String(System.console().readPassword("\nKeystore password: "))
                 keyPassword = new String(System.console().readPassword("\nKey password: "))
+            } else {
+                // Con el daemon de Gradle no hay consola: se leen del entorno
+                storePassword = System.getenv('GUTSAPPS_STORE_PASS')
+                keyPassword = System.getenv('GUTSAPPS_KEY_PASS')
             }
         }
     }
 
     buildTypes {
         release {
+            buildConfigField 'boolean', 'ANUNCIOS_PRUEBA', 'false'
             signingConfig signingConfigs.release
-            minifyEnabled false
-            shrinkResources false
+            // R8: reduce y ofusca el código (Play avisa si la ofuscación es baja)
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-project.txt'
+        }
+        // Igual que release (R8 completo: no depurable, para que optimice y
+        // ofusque) pero firmado con la clave de debug y con anuncios de prueba:
+        // para comprobar en un móvil que R8 no rompe nada
+        debugMinificado {
+            initWith debug
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-project.txt'
+            matchingFallbacks = ['debug']
         }
     }
 
@@ -62,4 +81,16 @@ dependencies {
     // API oficial de valoración dentro de la app (In-App Review)
     implementation 'com.google.android.play:review:2.0.2'
     implementation 'androidx.annotation:annotation:1.9.1'
+    // AdMob trae versiones muy antiguas de estas librerías (activity 1.0.0,
+    // fragment 1.1.0, WorkManager 2.7.0) y Play avisa de SDK obsoletos:
+    // se fuerzan versiones actuales
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation 'androidx.fragment:fragment:1.8.5'
+    implementation 'androidx.work:work-runtime:2.9.1'
+    implementation 'androidx.room:room-runtime:2.6.1'
+    // FileProvider para compartir los sonidos de la botonera
+    implementation 'androidx.core:core:1.13.1'
+    // Reproductor de vídeo (sustituye a VideoView): foco de audio, bucle y barra de progreso
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-ui:1.4.1'
 }

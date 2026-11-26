@@ -1,29 +1,35 @@
 package com.agutierg.pollitopio.vistas;
 
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
+import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.ActivityNotFoundException;
-import android.content.ContentValues;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
-import android.provider.MediaStore;
-import android.provider.Settings;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 import android.widget.Button;
 import android.widget.Toast;
 
 import com.agutierg.pollitopio.R;
+import com.agutierg.pollitopio.ads.Intersticial;
+import com.agutierg.pollitopio.ads.Recompensado;
 import com.agutierg.pollitopio.constants.ConstantesParametros;
+import com.agutierg.pollitopio.sonidos.Sonido;
+import com.agutierg.pollitopio.sonidos.Tonos;
+import com.agutierg.pollitopio.widget.WidgetPollito;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.play.core.review.ReviewInfo;
 import com.google.android.play.core.review.ReviewManager;
@@ -37,15 +43,33 @@ public class Main extends Activity {
 	// Preferencias para controlar cuándo pedir la valoración
 	private static final String PREFS = "pollito_prefs";
 	private static final String KEY_REPRODUCCIONES = "reproducciones";
+	private static final String KEY_APERTURAS = "aperturas";
 
-	// URL/ID de la otra app propia para promoción cruzada
+	// Apps propias para promoción cruzada: se alternan en cada apertura
 	private static final String PEQUELETRAS_ID = "com.agutierg.pequeletras";
+	private static final String KINDIWISE_ID = "com.gutapps.appkindiwise";
+
+	// La canción para llamada y alarma, y un "pío pío" de 2 s para las
+	// notificaciones (la canción entera sonaría con cada mensaje)
+	private static final Sonido CANCION = new Sonido("pollito_pio.m4a", R.raw.pio_tono, "Pollito Pio");
+	private static final Sonido CANCION_CORTA = new Sonido("pollito_pio_corto.m4a", R.raw.pio_corto,
+			"Pollito Pio (corto)");
+
+	// Acciones de los accesos directos del icono (res/xml/shortcuts.xml)
+	private static final String ACCION_VER_VIDEO = "com.agutierg.pollitopio.VER_VIDEO";
+	private static final String ACCION_PONER_TONO = "com.agutierg.pollitopio.PONER_TONO";
+	private static final String ACCION_BOTONERA = "com.agutierg.pollitopio.BOTONERA";
+	private static final String ACCION_ANADIR_WIDGET = "com.agutierg.pollitopio.ANADIR_WIDGET";
+
+	private Tonos tonos;
+	private ObjectAnimator latidoPlay;
 
 	private Button btnPlay;
+	private Button btnBotonera;
 	private Button btnShare;
 	private Button btnWall;
 	private Button btnTono;
-	private Button btnPequeLetras;
+	private Button btnPromo;
 
 	private ConsentInformation consentInformation;
 	// Evita inicializar el SDK de anuncios dos veces
@@ -85,17 +109,27 @@ public class Main extends Activity {
 			inicializarAds();
 		}
 
+		tonos = new Tonos(this);
+
 		btnPlay = (Button) findViewById(R.id.btnPlay);
+		btnBotonera = (Button) findViewById(R.id.btnBotonera);
 		btnShare = (Button) findViewById(R.id.btnShare);
 		btnWall = (Button) findViewById(R.id.btnWallpaper);
 		btnTono = (Button) findViewById(R.id.btnTono);
-		btnPequeLetras = (Button) findViewById(R.id.btnPequeLetras);
+		btnPromo = (Button) findViewById(R.id.btnPequeLetras);
 
-		btnPequeLetras.setOnClickListener(new OnClickListener() {
+		// Aperturas pares: KindiWise; impares: PequeLetras
+		SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+		int aperturas = prefs.getInt(KEY_APERTURAS, 0);
+		prefs.edit().putInt(KEY_APERTURAS, aperturas + 1).apply();
+		final boolean promoKindiWise = aperturas % 2 == 0;
+		btnPromo.setText(promoKindiWise ? R.string.kindiwise : R.string.pequeletras);
+
+		btnPromo.setOnClickListener(new OnClickListener() {
 
 			@Override
 			public void onClick(View view) {
-				abrirPequeLetras();
+				abrirFichaPlay(promoKindiWise ? KINDIWISE_ID : PEQUELETRAS_ID);
 			}
 		});
 
@@ -103,7 +137,11 @@ public class Main extends Activity {
 
 			@Override
 			public void onClick(View view) {
-				establecerTono();
+				if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+					Toast.makeText(Main.this, R.string.tono_no_disponible, Toast.LENGTH_LONG).show();
+				} else {
+					tonos.elegirTipo(CANCION, CANCION_CORTA);
+				}
 			}
 		});
 
@@ -118,17 +156,27 @@ public class Main extends Activity {
 			}
 		});
 
+		btnBotonera.setOnClickListener(new OnClickListener() {
+
+			@Override
+			public void onClick(View view) {
+				startActivity(new Intent(view.getContext(), Botonera.class));
+			}
+		});
+
 		btnShare.setOnClickListener(new OnClickListener() {
 
 			@Override
 			public void onClick(View view) {
+				// Se comparte la ficha de la app: cada envío es una posible instalación
 				final Intent intent = new Intent(Intent.ACTION_SEND);
 				intent.setType("text/plain");
-				intent.putExtra(Intent.EXTRA_TEXT,
-						"https://www.youtube.com/watch?v=dhsy6epaJGs");
+				intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.compartir_texto)
+						+ "\nhttps://play.google.com/store/apps/details?id=" + getPackageName()
+						+ "&referrer=utm_source%3Dshare%26utm_medium%3Dapp");
 				intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-				view.getContext().startActivity(
-						Intent.createChooser(intent, "Compartir con"));
+				Intersticial.mostrar(Main.this, () -> startActivity(
+						Intent.createChooser(intent, getString(R.string.compartir_con))));
 			}
 		});
 
@@ -143,6 +191,88 @@ public class Main extends Activity {
 			}
 		});
 
+		animarEntrada();
+
+		// Solo en un arranque nuevo: si el sistema recrea la actividad, no se repite
+		if (savedInstanceState == null) {
+			atenderAtajo(getIntent());
+		}
+	}
+
+	/** Si se entró desde un acceso directo del icono, va directo a esa función. */
+	private void atenderAtajo(Intent intent) {
+		String accion = intent != null ? intent.getAction() : null;
+		if (ACCION_VER_VIDEO.equals(accion)) {
+			btnPlay.performClick();
+		} else if (ACCION_PONER_TONO.equals(accion)) {
+			btnTono.performClick();
+		} else if (ACCION_BOTONERA.equals(accion)) {
+			btnBotonera.performClick();
+		} else if (ACCION_ANADIR_WIDGET.equals(accion)) {
+			anadirWidget();
+		}
+	}
+
+	/**
+	 * Pide al launcher que coloque el widget del pollito en la pantalla de
+	 * inicio (el usuario confirma en un diálogo del sistema). Si el launcher no
+	 * lo permite, explica cómo añadirlo a mano.
+	 */
+	private void anadirWidget() {
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+			AppWidgetManager manager = getSystemService(AppWidgetManager.class);
+			if (manager != null && manager.isRequestPinAppWidgetSupported()) {
+				manager.requestPinAppWidget(new ComponentName(this, WidgetPollito.class), null, null);
+				return;
+			}
+		}
+		Toast.makeText(this, R.string.widget_a_mano, Toast.LENGTH_LONG).show();
+	}
+
+	@Override
+	protected void onResume() {
+		super.onResume();
+		// Al volver de la pantalla de permisos, aplicamos el tono que se pidió
+		tonos.alVolver();
+	}
+
+	@Override
+	protected void onDestroy() {
+		if (latidoPlay != null) {
+			latidoPlay.cancel();
+		}
+		super.onDestroy();
+	}
+
+	/**
+	 * Los botones suben uno tras otro y el de PLAY se queda "latiendo"
+	 * suavemente para invitar a pulsarlo.
+	 */
+	private void animarEntrada() {
+		ViewGroup contenedor = (ViewGroup) btnPlay.getParent();
+		float desplazamiento = 80 * getResources().getDisplayMetrics().density;
+		for (int i = 0; i < contenedor.getChildCount(); i++) {
+			View boton = contenedor.getChildAt(i);
+			boton.setAlpha(0f);
+			boton.setTranslationY(desplazamiento);
+			boton.animate()
+					.alpha(1f)
+					.translationY(0f)
+					.setStartDelay(150L + i * 90L)
+					.setDuration(450)
+					.setInterpolator(new OvershootInterpolator(1.2f))
+					.start();
+		}
+
+		latidoPlay = ObjectAnimator.ofPropertyValuesHolder(btnPlay,
+				PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, 1.06f),
+				PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, 1.06f));
+		latidoPlay.setDuration(700);
+		latidoPlay.setStartDelay(1200);
+		latidoPlay.setRepeatCount(ValueAnimator.INFINITE);
+		latidoPlay.setRepeatMode(ValueAnimator.REVERSE);
+		latidoPlay.setInterpolator(new DecelerateInterpolator());
+		latidoPlay.start();
 	}
 
 	@Override
@@ -165,18 +295,20 @@ public class Main extends Activity {
 	}
 
 	/**
-	 * Abre la ficha de la otra app propia (PequeLetras) en Google Play.
+	 * Abre la ficha de otra app propia en Google Play, con referrer UTM para
+	 * ver en Play Console las instalaciones que llegan desde el Pollito.
 	 * Usa el esquema market:// y, si no hay tienda instalada, cae al navegador.
 	 */
-	private void abrirPequeLetras() {
+	private void abrirFichaPlay(String paquete) {
+		String query = "details?id=" + paquete
+				+ "&referrer=utm_source%3Dpollitopio%26utm_medium%3Dapp%26utm_campaign%3Dcrosspromo";
 		try {
-			Intent intent = new Intent(Intent.ACTION_VIEW,
-					Uri.parse("market://details?id=" + PEQUELETRAS_ID));
+			Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("market://" + query));
 			intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 			startActivity(intent);
 		} catch (ActivityNotFoundException e) {
 			Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(
-					"https://play.google.com/store/apps/details?id=" + PEQUELETRAS_ID));
+					"https://play.google.com/store/apps/" + query));
 			intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 			startActivity(intent);
 		}
@@ -200,63 +332,14 @@ public class Main extends Activity {
 		});
 	}
 
-	/**
-	 * Copia la canción a la carpeta de tonos del sistema y la establece
-	 * como tono de llamada. Necesita el permiso especial WRITE_SETTINGS.
-	 */
-	private void establecerTono() {
-		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-			Toast.makeText(this, R.string.tono_no_disponible, Toast.LENGTH_LONG).show();
-			return;
-		}
-
-		if (!Settings.System.canWrite(this)) {
-			Toast.makeText(this, R.string.tono_permiso, Toast.LENGTH_LONG).show();
-			Intent intent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,
-					Uri.parse("package:" + getPackageName()));
-			startActivity(intent);
-			return;
-		}
-
-		new Thread(() -> {
-			try {
-				ContentValues valores = new ContentValues();
-				valores.put(MediaStore.MediaColumns.DISPLAY_NAME, "pollito_pio.m4a");
-				valores.put(MediaStore.MediaColumns.MIME_TYPE, "audio/mp4");
-				valores.put(MediaStore.MediaColumns.TITLE, "Pollito Pio");
-				valores.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_RINGTONES);
-				valores.put(MediaStore.Audio.Media.IS_RINGTONE, true);
-
-				Uri uri = getContentResolver().insert(
-						MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
-						valores);
-
-				try (InputStream in = getResources().openRawResource(R.raw.pio_tono);
-						OutputStream out = getContentResolver().openOutputStream(uri)) {
-					byte[] buffer = new byte[8192];
-					int leidos;
-					while ((leidos = in.read(buffer)) > 0) {
-						out.write(buffer, 0, leidos);
-					}
-				}
-
-				RingtoneManager.setActualDefaultRingtoneUri(Main.this,
-						RingtoneManager.TYPE_RINGTONE, uri);
-
-				runOnUiThread(() -> Toast.makeText(Main.this,
-						R.string.tono_ok, Toast.LENGTH_LONG).show());
-			} catch (Exception e) {
-				runOnUiThread(() -> Toast.makeText(Main.this,
-						R.string.tono_error, Toast.LENGTH_LONG).show());
-			}
-		}).start();
-	}
-
 	private void inicializarAds() {
 		if (adsInicializados.getAndSet(true)) {
 			return;
 		}
 		MobileAds.initialize(this, initializationStatus -> {
+			Intersticial.precargar(Main.this);
+			// Para ofrecer la hora sin anuncios tras el intersticial
+			Recompensado.precargar(Main.this);
 		});
 	}
 }
