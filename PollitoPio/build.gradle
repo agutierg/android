@@ -11,8 +11,8 @@ android {
         applicationId "com.agutierg.pollitopiooffline"
         minSdk 24
         targetSdk 36
-        versionCode 8
-        versionName "2.5"
+        versionCode 9
+        versionName "2.6"
         // Anuncios de prueba de Google salvo en release (ver buildTypes)
         buildConfigField 'boolean', 'ANUNCIOS_PRUEBA', 'true'
     }
